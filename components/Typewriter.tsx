@@ -35,7 +35,7 @@ export default function Typewriter({ text }: { text: string }) {
     <span>
       {displayed}
       <span
-        className={`inline-block w-[3px] h-[0.85em] bg-gray-900 ml-1 align-middle ${
+        className={`inline-block w-[3px] h-[0.85em] bg-gray-900 dark:bg-gray-100 ml-1 align-middle ${
           done ? "animate-pulse" : "opacity-100"
         }`}
       />

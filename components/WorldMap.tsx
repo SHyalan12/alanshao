@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { ComposableMap, Geographies, Geography } from "react-simple-maps";
 import { useLanguage } from "@/components/LanguageContext";
 import { content } from "@/lib/content";
+import { useTheme } from "@/lib/useTheme";
 
 const GEO_URL = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json";
 
@@ -101,12 +102,29 @@ const MERGED_REGIONS: Record<string, string> = {
   "158": "china-group",
 };
 
+// Night mode keeps "not yet" countries subdued so the visited ones still stand out
+const MAP_COLORS = {
+  light: {
+    visited: "#7a0028", visitedHover: "#9a0038",
+    wishlist: "#f59e0b", wishlistHover: "#d97706",
+    notYet: "#003278", notYetHover: "#004090",
+    border: "#ffffff",
+  },
+  dark: {
+    visited: "#d97a96", visitedHover: "#e899b0",
+    wishlist: "#f59e0b", wishlistHover: "#fbbf24",
+    notYet: "#34507f", notYetHover: "#46659a",
+    border: "#15161a", // same as --color-night
+  },
+};
+
 export default function WorldMap() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [tooltip, setTooltip] = useState<{ name: string; x: number; y: number } | null>(null);
   const [hoveredRegion, setHoveredRegion] = useState<string | null>(null);
   const { lang } = useLanguage();
   const t = content[lang].life;
+  const colors = MAP_COLORS[useTheme()];
 
   const handleMouseMove = (name: string, e: React.MouseEvent) => {
     const rect = containerRef.current?.getBoundingClientRect();
@@ -118,7 +136,7 @@ export default function WorldMap() {
     <div ref={containerRef} className="w-full relative rounded-lg overflow-hidden">
       {tooltip && (
         <div
-          className="absolute z-10 px-2 py-1 text-xs text-white bg-gray-900/80 rounded pointer-events-none whitespace-nowrap"
+          className="absolute z-10 px-2 py-1 text-xs text-white bg-gray-900/80 dark:text-gray-900 dark:bg-gray-100/90 rounded pointer-events-none whitespace-nowrap"
           style={{ left: tooltip.x + 10, top: tooltip.y - 30 }}
         >
           {tooltip.name}
@@ -140,14 +158,14 @@ export default function WorldMap() {
               const name = (lang === "zh" ? COUNTRY_NAMES_ZH[id] : COUNTRY_NAMES[id]) ?? "";
               const region = MERGED_REGIONS[id];
               const isHovered = region ? hoveredRegion === region : false;
-              const baseFill = visited ? "#7a0028" : wishlist ? "#f59e0b" : "#003278";
-              const hoverFill = visited ? "#9a0038" : wishlist ? "#d97706" : "#004090";
+              const baseFill = visited ? colors.visited : wishlist ? colors.wishlist : colors.notYet;
+              const hoverFill = visited ? colors.visitedHover : wishlist ? colors.wishlistHover : colors.notYetHover;
               return (
                 <Geography
                   key={geo.rsmKey}
                   geography={geo}
                   fill={isHovered ? hoverFill : baseFill}
-                  stroke="#ffffff"
+                  stroke={colors.border}
                   strokeWidth={0.5}
                   strokeOpacity={0.9}
                   fillOpacity={isHovered ? 0.9 : 0.7}
@@ -176,18 +194,18 @@ export default function WorldMap() {
         </Geographies>
       </ComposableMap>
 
-      <div className="flex flex-wrap gap-5 px-4 py-1 border-t border-gray-100">
+      <div className="flex flex-wrap gap-5 px-4 py-1 border-t border-gray-100 dark:border-gray-700">
         <div className="flex items-center gap-2">
-          <span className="w-3 h-3 rounded-sm bg-[#7a0028] inline-block" />
-          <span className="text-xs text-gray-400">{t.legendVisited} ({VISITED.size})</span>
+          <span className="w-3 h-3 rounded-sm inline-block" style={{ backgroundColor: colors.visited }} />
+          <span className="text-xs text-gray-400 dark:text-gray-500">{t.legendVisited} ({VISITED.size})</span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="w-3 h-3 rounded-sm bg-[#f59e0b] inline-block" />
-          <span className="text-xs text-gray-400">{t.legendWishlist}</span>
+          <span className="w-3 h-3 rounded-sm inline-block" style={{ backgroundColor: colors.wishlist }} />
+          <span className="text-xs text-gray-400 dark:text-gray-500">{t.legendWishlist}</span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="w-3 h-3 rounded-sm bg-[#003278] inline-block" />
-          <span className="text-xs text-gray-400">{t.legendNotYet}</span>
+          <span className="w-3 h-3 rounded-sm inline-block" style={{ backgroundColor: colors.notYet }} />
+          <span className="text-xs text-gray-400 dark:text-gray-500">{t.legendNotYet}</span>
         </div>
       </div>
     </div>

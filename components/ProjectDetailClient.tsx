@@ -12,24 +12,24 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
 
   return (
     <div className="max-w-2xl mx-auto px-6 py-14 sm:py-20">
-      <Link href="/projects" className="text-sm text-gray-400 hover:text-[#003278] transition-colors mb-8 inline-block">
+      <Link href="/projects" className="text-sm text-gray-400 dark:text-gray-500 hover:text-barca-blue transition-colors mb-8 inline-block">
         {t.allProjectsBack}
       </Link>
 
-      <h1 className="font-serif text-2xl sm:text-3xl font-bold text-gray-900 mt-4 mb-1">
+      <h1 className="font-serif text-2xl sm:text-3xl font-bold text-gray-900 dark:text-gray-100 mt-4 mb-1">
         {(lang === "zh" && project.title_zh) ? project.title_zh : project.title}
       </h1>
-      <p className="text-xs text-gray-500 mb-6">{project.period}</p>
+      <p className="text-xs text-gray-500 dark:text-gray-400 mb-6">{project.period}</p>
 
       <div className="flex flex-wrap gap-2 mb-8">
         {project.tags.map((tag) => (
-          <span key={tag} className="px-3 py-1 text-xs tracking-wide rounded-full border text-[#003278] border-[#003278]/30 bg-[#003278]/5">
+          <span key={tag} className="px-3 py-1 text-xs tracking-wide rounded-full border text-barca-blue border-barca-blue/30 bg-barca-blue/5">
             {tag}
           </span>
         ))}
       </div>
 
-      <div className="space-y-4 text-gray-500 leading-relaxed text-sm mb-10">
+      <div className="space-y-4 text-gray-500 dark:text-gray-400 leading-relaxed text-sm mb-10">
         {((lang === "zh" && project.detail_zh) ? project.detail_zh : project.detail)
           .split("\n\n").map((para, i) => (
             <p key={i}>{para}</p>
@@ -45,9 +45,9 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
                 alt={img.caption}
                 width={160}
                 height={200}
-                className="rounded border border-gray-100 object-cover shrink-0 w-full sm:w-auto"
+                className="rounded border border-gray-100 dark:border-gray-700 object-cover shrink-0 w-full sm:w-auto"
               />
-              <p className="text-sm text-gray-500 leading-relaxed">
+              <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
                 {(lang === "zh" && img.caption_zh) ? img.caption_zh : img.caption}
               </p>
             </div>
@@ -61,7 +61,7 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
             href={project.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block px-6 py-2.5 bg-[#003278] text-white text-sm tracking-wide rounded hover:bg-[#002060] transition-colors"
+            className="inline-block px-6 py-2.5 bg-barca-blue text-white dark:text-gray-950 text-sm tracking-wide rounded hover:bg-barca-blue-hover transition-colors"
           >
             {t.viewProject}
           </a>
@@ -71,7 +71,7 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
             href={project.demoHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block px-6 py-2.5 text-gray-600 text-sm tracking-wide rounded border border-gray-200 hover:border-[#003278] hover:text-[#003278] transition-colors"
+            className="inline-block px-6 py-2.5 text-gray-600 dark:text-gray-300 text-sm tracking-wide rounded border border-gray-200 dark:border-gray-600 hover:border-barca-blue hover:text-barca-blue transition-colors"
           >
             {t.tryDemo}
           </a>

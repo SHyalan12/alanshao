@@ -1,8 +1,27 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
   --font-sans: var(--font-inter);
   --font-serif: var(--font-playfair);
+}
+
+/* FC Barcelona accents */
+@theme {
+  --color-barca-blue: #003278;
+  --color-barca-blue-hover: #002060;
+  --color-barca-red: #7a0028;
+  /* Night mode background: a soft dark gray, easier on the eyes than near-black */
+  --color-night: #15161a;
+}
+
+/* Night mode: softer, lighter accents so they still read on the dark background */
+.dark {
+  --color-barca-blue: #86a6e3;
+  --color-barca-blue-hover: #a5bdec;
+  --color-barca-red: #e08aa3;
+  color-scheme: dark;
 }
 
 html {
