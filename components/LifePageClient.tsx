@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import WorldMapClient from "@/components/WorldMapClient";
+import FootballGames from "@/components/games/FootballGames";
 import { useLanguage } from "@/components/LanguageContext";
 import { content } from "@/lib/content";
 
@@ -16,6 +17,10 @@ export default function LifePageClient() {
         <Link href="/#life" className="text-sm text-gray-400 dark:text-gray-500 hover:text-barca-blue transition-colors">
           {t.pageBack}
         </Link>
+      </div>
+      {/* Football mini games: folded away until a visitor opens them */}
+      <div className="mb-10">
+        <FootballGames />
       </div>
       {/* Travel */}
       <section className="mb-14">

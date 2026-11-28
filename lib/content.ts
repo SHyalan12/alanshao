@@ -43,6 +43,7 @@ export const content = {
       allProjectsBack: "← All projects",
       viewProject: "View project →",
       tryDemo: "Try the demo →",
+      readReport: "Read the report →",
       sortedChronologically: "Listed chronologically",
     },
     life: {
@@ -57,6 +58,135 @@ export const content = {
       legendVisited: "Been to",
       legendWishlist: "Want to go",
       legendNotYet: "Not yet",
+      games: {
+        heading: "Fancy a kick-about?",
+        subtitle: "Two mini games",
+        play: "Play",
+        back: "← Games",
+        mute: "Mute sound",
+        unmute: "Unmute sound",
+        loading: "Loading…",
+        keepy: {
+          title: "Keepy Uppy",
+          desc: "Tap the ball to keep it off the ground. How many touches can you get?",
+          score: "Score",
+          best: "Best",
+          hintStart: "Tap the ball to start",
+          gameOver: "Game over",
+          newBest: "New personal best!",
+          // Read out by screen readers when the game ends
+          announce: "Game over. Score: {score}. Best: {best}.",
+          restart: "Restart",
+          areaLabel: "Keepy Uppy playing area. Tap the ball, or press Space, to kick it up.",
+          // Shown under the ground line, only to visitors playing with the keyboard
+          keyHint: "Press Space once the ball drops below the dashed line",
+          // One line under the final score. Picked by score: under 3, under 10, under 20, under 35, and beyond
+          remarks: [
+            "Gravity wins this round.",
+            "Just warming up.",
+            "Tidy touches.",
+            "La Masia would like a word.",
+            "Messi, is that you?",
+          ],
+        },
+        penalty: {
+          title: "Penalty Shootout",
+          desc: "Three rounds against the computer. Take your shot, then go in goal.",
+          // The two names on the scoreboard
+          you: "You",
+          cpu: "CPU",
+          // Under the score. {n} is the round being played, {total} how many there are
+          round: "Round {n}/{total}",
+          suddenDeath: "Sudden death",
+          // The banner above the pitch: whose turn it is, and what to do
+          youShoot: "You shoot",
+          youKeep: "You're in goal",
+          hintShoot: "Pick a spot. Down the middle you can chip it or keep it low.",
+          hintKeep: "Pick your dive. In the middle you can stand tall or get down.",
+          // What each of the six buttons does, read out by screen readers
+          shoot: {
+            tl: "Shoot top left",
+            tr: "Shoot top right",
+            bl: "Shoot bottom left",
+            br: "Shoot bottom right",
+            chip: "Chip it down the middle",
+            low: "Shoot low down the middle",
+          },
+          keep: {
+            tl: "Dive top left",
+            tr: "Dive top right",
+            bl: "Dive bottom left",
+            br: "Dive bottom right",
+            chip: "Stay in the middle and stand tall, to catch a chip",
+            low: "Stay in the middle and get down, to stop a low shot",
+          },
+          // The short labels on the two middle buttons: shooting first, then in goal
+          labels: { chip: "Chip", low: "Low", tall: "Tall", down: "Down" },
+          // The big word that flashes across the pitch after a kick
+          words: {
+            goal: "GOAL!",
+            panenka: "PANENKA!",
+            saved: "SAVED!",
+            conceded: "CPU SCORES",
+            chipped: "CHIPPED!",
+            yourSave: "WHAT A SAVE!",
+          },
+          // Read out by screen readers after every kick. {spot} comes from "spots", {keeper} from "dives"
+          sayYouShot: "You shot {spot}. The keeper {keeper}.",
+          sayCpuShot: "The computer shot {spot}. You {keeper}.",
+          spots: {
+            tl: "top left",
+            tr: "top right",
+            bl: "bottom left",
+            br: "bottom right",
+            chip: "a chip down the middle",
+            low: "low down the middle",
+          },
+          dives: {
+            tl: "dived top left",
+            tr: "dived top right",
+            bl: "dived bottom left",
+            br: "dived bottom right",
+            chip: "stood tall in the middle",
+            low: "got down in the middle",
+          },
+          results: {
+            goal: "Goal!",
+            saved: "Saved.",
+            conceded: "The computer scores.",
+            yourSave: "You saved it!",
+          },
+          sayScore: "You {you}, computer {cpu}.",
+          sayFullTime: "Full time. {result} {score}. {message}",
+          // Screen reader text for the row of kick markers on the scoreboard
+          kick: "Kick {n}",
+          scored: "scored",
+          missed: "saved",
+          notTaken: "not taken yet",
+          // A kick that was never taken because the match was already decided
+          notNeeded: "not needed",
+          fullTime: "Full time",
+          youWin: "You win",
+          youLose: "You lose",
+          record: "All-time record: {w} won, {l} lost",
+          playAgain: "Play again",
+          // One line at full time, picked by how the match went
+          messages: {
+            // Won, scored every kick and saved every one of theirs
+            perfect: "Never missed, never beaten. Frame that scoresheet.",
+            // Won without missing a kick
+            flawless: "Every kick in the net. Ice in your veins.",
+            win: "Job done. The away end has gone very quiet.",
+            winSudden: "Won it in sudden death. Nerves of steel, legs of jelly.",
+            loseSudden: "Out in sudden death. Football can be cruel.",
+            lose: "The computer takes it. To be fair, it has been practising.",
+            // Lost without scoring at all
+            blank: "Not a single goal. The keeper thanks you for the catching practice.",
+          },
+          // Made-up sponsors on the advertising boards
+          ads: ["GOLAZO COLA", "OFFSIDE OPTICIANS", "NUTMEG SNACKS"],
+        },
+      },
     },
     contact: {
       heading: "Contact",
@@ -107,6 +237,7 @@ export const content = {
       allProjectsBack: "← 项目列表",
       viewProject: "查看项目 →",
       tryDemo: "试用 Demo →",
+      readReport: "阅读报告 →",
       sortedChronologically: "按时间倒序排列",
     },
     life: {
@@ -121,6 +252,135 @@ export const content = {
       legendVisited: "去过",
       legendWishlist: "想去",
       legendNotYet: "还没去",
+      games: {
+        heading: "来踢两脚？",
+        subtitle: "两个小游戏",
+        play: "开始",
+        back: "← 小游戏",
+        mute: "关闭声音",
+        unmute: "打开声音",
+        loading: "加载中……",
+        keepy: {
+          title: "颠球",
+          desc: "点击足球，别让它落地。看看你能颠多少个？",
+          score: "得分",
+          best: "最佳",
+          hintStart: "点击足球开始",
+          gameOver: "游戏结束",
+          newBest: "新的个人纪录！",
+          // Read out by screen readers when the game ends
+          announce: "游戏结束。得分：{score}。最佳：{best}。",
+          restart: "再来一次",
+          areaLabel: "颠球游戏区域。点击足球或按空格键把球颠起来。",
+          // Shown under the ground line, only to visitors playing with the keyboard
+          keyHint: "球落到虚线以下时按空格键",
+          // One line under the final score. Picked by score: under 3, under 10, under 20, under 35, and beyond
+          remarks: [
+            "这一回合，地心引力赢了。",
+            "只是热个身。",
+            "脚法不错。",
+            "拉玛西亚想找你聊聊。",
+            "梅西，是你吗？",
+          ],
+        },
+        penalty: {
+          title: "点球大战",
+          desc: "三轮点球，对战电脑。先主罚，再守门。",
+          // The two names on the scoreboard
+          you: "你",
+          cpu: "电脑",
+          // Under the score. {n} is the round being played, {total} how many there are
+          round: "第 {n}/{total} 轮",
+          suddenDeath: "突然死亡",
+          // The banner above the pitch: whose turn it is, and what to do
+          youShoot: "你来主罚",
+          youKeep: "你来守门",
+          hintShoot: "选个方向。射中路可以挑勺子，也可以打低平球。",
+          hintKeep: "选个方向扑救。守中路可以站住不动，也可以下地。",
+          // What each of the six buttons does, read out by screen readers
+          shoot: {
+            tl: "射向左上角",
+            tr: "射向右上角",
+            bl: "射向左下角",
+            br: "射向右下角",
+            chip: "中路勺子点球",
+            low: "中路低平球",
+          },
+          keep: {
+            tl: "扑向左上角",
+            tr: "扑向右上角",
+            bl: "扑向左下角",
+            br: "扑向右下角",
+            chip: "留在中路站住，接勺子点球",
+            low: "留在中路下地，挡低平球",
+          },
+          // The short labels on the two middle buttons: shooting first, then in goal
+          labels: { chip: "勺子", low: "低平", tall: "站住", down: "下地" },
+          // The big word that flashes across the pitch after a kick
+          words: {
+            goal: "球进了！",
+            panenka: "勺子点球！",
+            saved: "被扑出！",
+            conceded: "电脑进球",
+            chipped: "被勺了！",
+            yourSave: "漂亮扑救！",
+          },
+          // Read out by screen readers after every kick. {spot} comes from "spots", {keeper} from "dives"
+          sayYouShot: "你射向{spot}，门将{keeper}。",
+          sayCpuShot: "电脑射向{spot}，你{keeper}。",
+          spots: {
+            tl: "左上角",
+            tr: "右上角",
+            bl: "左下角",
+            br: "右下角",
+            chip: "中路，一记勺子",
+            low: "中路，低平球",
+          },
+          dives: {
+            tl: "扑向左上角",
+            tr: "扑向右上角",
+            bl: "扑向左下角",
+            br: "扑向右下角",
+            chip: "站在中路没动",
+            low: "在中路下地",
+          },
+          results: {
+            goal: "球进了！",
+            saved: "被扑出。",
+            conceded: "电脑进球。",
+            yourSave: "你扑出去了！",
+          },
+          sayScore: "你 {you}，电脑 {cpu}。",
+          sayFullTime: "比赛结束。{result} {score}。{message}",
+          // Screen reader text for the row of kick markers on the scoreboard
+          kick: "第 {n} 脚",
+          scored: "罚进",
+          missed: "被扑",
+          notTaken: "还没踢",
+          // A kick that was never taken because the match was already decided
+          notNeeded: "不用踢了",
+          fullTime: "比赛结束",
+          youWin: "你赢了",
+          youLose: "你输了",
+          record: "历史战绩：{w} 胜 {l} 负",
+          playAgain: "再来一场",
+          // One line at full time, picked by how the match went
+          messages: {
+            // Won, scored every kick and saved every one of theirs
+            perfect: "一脚没失，一球没丢。这张记分表可以裱起来了。",
+            // Won without missing a kick
+            flawless: "弹无虚发，大心脏！",
+            win: "拿下！客队看台瞬间安静了。",
+            winSudden: "突然死亡里笑到最后。心脏够大，腿有点软。",
+            loseSudden: "倒在了突然死亡。足球有时就是这么残酷。",
+            lose: "电脑赢了。说实话，它确实练了很久。",
+            // Lost without scoring at all
+            blank: "一球未进。门将感谢你陪他练接球。",
+          },
+          // Made-up sponsors on the advertising boards
+          ads: ["世界波可乐", "越位眼镜店", "穿裆小吃"],
+        },
+      },
     },
     contact: {
       heading: "联系我",
