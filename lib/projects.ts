@@ -15,6 +15,7 @@ export interface Project {
   tags: string[];
   href: string;
   demoHref?: string;
+  reportHref?: string; // a write-up hosted on this site, opened in the browser's PDF viewer
   highlight: boolean;
   highlightOrder?: number; // lower = earlier in homepage highlights
   period: string;
@@ -23,6 +24,44 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    slug: "llm-idea-space",
+    title: "LLM Idea Space: Prompt Language vs. Stated Context",
+    title_zh: "大语言模型的创意空间：提示语言 vs. 明示语境",
+    description:
+      "A pre-registered study of whether an LLM comes up with different ideas when asked in Chinese instead of English. Across four models and 6,000 generated ideas, one added sentence saying the idea is for China changed the ideas far more than switching the language did.",
+    description_zh:
+      "一项预注册研究：同一个大语言模型，用中文提问和用英文提问，给出的想法会不一样吗？在四个模型、6,000 条生成结果中，只加一句话说明想法面向中国，带来的改变就远远超过切换语言本身。",
+    detail: `If you ask the same AI model for an idea in Chinese instead of English, do you get different ideas? And if you do, is it the language doing the work, or the cultural context the language brings to mind? This project is an experiment designed to tell those two apart. It was pre-registered: the expected results, the amount of data and the rules for judging the outcome were written down and locked before the main run.
+
+Each model was asked for one idea at a time under three versions of the same prompt: plain English, English with one added sentence saying the idea is for the Chinese context, and a sentence-by-sentence Chinese translation. A second, independent batch of the English prompt showed how much two runs differ by chance alone. The experiment covered two tasks (a consumer product idea and a scientific research idea), three models from OpenAI, Google and DeepSeek, and a fourth from Alibaba held back to re-test the conclusions on fresh data: 6,000 generated ideas in total.
+
+To compare what the models came up with, a separate AI model acted as a judge and grouped the answers into distinct ideas. Its accuracy was checked against a set of answer pairs marked by hand as the same idea or different ideas, before any of the main results were computed. The analysis borrows tools ecologists use to count species: how many distinct ideas a model can reach, how often each one shows up, and how much two sets of ideas overlap.
+
+The result was the opposite of what the study expected going in. Prompting in Chinese does change the mix of ideas, but they stay in the same neighborhood as the English ones: the model mostly reshuffles how likely each idea is. One English sentence naming the Chinese context, on the other hand, moved every model to an almost entirely different set of ideas. Writing in Chinese did not, by itself, make the models think about China. At most 23% of the Chinese-prompt answers mentioned anything specific to China, against 100% of the answers to the prompt with the context sentence. The pattern held in all four models and both tasks.
+
+Two side findings. How many different ideas a model produces depends far more on the model than on the language: one model that kept repeating the same handful of product ideas in English opened up in Chinese, while the other three narrowed. And the ideas from both the Chinese prompt and the context-sentence prompt were generally rated as less valuable than the plain-English ones, mostly because they were harder to carry out. An AI judge and a person rating them without knowing which prompt they came from agreed on this. The clearest exception was the model held back for the re-test, whose product ideas were rated higher under those two prompts than in plain English.
+
+The whole pipeline is written in Python, from collecting the models' answers through an API to the statistics and figures. The full 18-page report is linked below; the code, data and pre-registration are in the repository.`,
+    detail_zh: `同一个 AI 模型，用中文而不是英文向它要一个想法，得到的想法会不一样吗？如果会，起作用的是语言本身，还是语言所带出的文化语境？这个项目是一项实验，目的就是把这两者区分开。实验做了预注册：预期结果、数据量和判定规则都在正式运行前写明并锁定。
+
+每个模型都要在同一条提示的三个版本下作答，每次只给出一个想法。三个版本分别是：纯英文；英文加一句说明「面向中国语境」的话；以及逐句对应的中文翻译。另外再独立跑一批相同的英文提示，用来衡量：即使提示完全相同，两次运行的结果也会因为随机性相差多少。实验包含两类任务（消费产品创意与科研选题）、来自 OpenAI、Google 和 DeepSeek 的三个模型，以及一个事先留出、用于在全新数据上复核结论的第四个模型（来自阿里巴巴），总计生成 6,000 条想法。
+
+为了比较模型给出的内容，先由另一个 AI 模型充当评审，把回答归并为一个个不同的想法；它的准确性用一批人工标注为「同一想法」或「不同想法」的回答对检验过，标注在计算任何正式结果之前完成。分析方法借用了生态学家统计物种的工具：一个模型总共能想到多少种不同的想法、每种想法出现得有多频繁、两组想法之间有多少重叠。
+
+结果与研究开始时的预期正好相反。用中文提问确实会改变想法的分布，但这些想法仍然落在与英文想法相同的区域里，模型主要只是调整了每个想法出现的概率。而一句点明中国语境的英文，却让每个模型都转向了一组几乎完全不同的想法。单纯用中文写提示，并不会让模型去「想中国的事」：中文提示下最多只有 23% 的回答提到了中国特有的内容，而加了语境句的提示是 100%。这一规律在四个模型、两类任务中全部成立。
+
+另有两个附带发现。模型能想出多少种不同的想法，受模型本身的影响远大于受语言的影响：有一个模型在英文下反复给出同样几个产品创意，换成中文后打开了思路，另外三个模型的思路却收窄了。此外，无论是中文提示，还是加了语境句的英文提示，所产生的想法总体上都被评为不如纯英文提示的有价值，主要是因为可行性较差；AI 评审和不知道想法出自哪种提示的人工评分结论一致。最明显的例外是用于复核的那个模型：它的产品创意在这两种提示下的评分反而高于纯英文。
+
+整套流程用 Python 编写，从通过 API 收集模型的回答，到统计分析和作图。完整的 18 页报告见下方链接；代码、数据和预注册文档都在项目仓库中。`,
+    tags: ["Python", "LLM Evaluation", "Experimental Design", "Statistics"],
+    href: "https://github.com/SHyalan12/llm-idea-space",
+    reportHref: "/projects/llm-idea-space-report.pdf",
+    highlight: true,
+    highlightOrder: 1,
+    period: "Jul 2026 – Oct 2026",
+    completedAt: "2026-10",
+  },
   {
     slug: "bcan-boston-heating",
     title: "Boston Building Heating Systems: BCAN Data Integration",
@@ -69,8 +108,7 @@ Due to data closure restrictions, the linked page shows only the project poster 
 由于数据保密限制，项目页面仅展示项目海报及核心成果摘要。`,
     tags: ["Python", "SQL", "Data Pipeline", "API"],
     href: "https://www.linkedin.com/in/hongyaoshao/overlay/Project/1195618083/treasury/?profileId=ACoAAFJYEjgBric1E2h3quoOjgbC0F9Rw06BwSU",
-    highlight: true,
-    highlightOrder: 2,
+    highlight: false,
     period: "Sep 2025 – Dec 2025",
     completedAt: "2025-12",
   },
@@ -128,7 +166,7 @@ The trained model is also deployed as an interactive demo on Hugging Face Spaces
     href: "https://github.com/SHyalan12/Emotion-Recognition-from-Audio-Using-CNN-Based-Spectrogram",
     demoHref: "https://huggingface.co/spaces/shhyalan/emotion-recognition",
     highlight: true,
-    highlightOrder: 1,
+    highlightOrder: 2,
     period: "Feb 2025 – May 2025",
     completedAt: "2025-05",
     images: [

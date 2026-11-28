@@ -66,6 +66,16 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
             {t.viewProject}
           </a>
         )}
+        {project.reportHref && (
+          <a
+            href={project.reportHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block px-6 py-2.5 text-gray-600 dark:text-gray-300 text-sm tracking-wide rounded border border-gray-200 dark:border-gray-600 hover:border-barca-blue hover:text-barca-blue transition-colors"
+          >
+            {t.readReport}
+          </a>
+        )}
         {project.demoHref && (
           <a
             href={project.demoHref}
