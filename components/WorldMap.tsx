@@ -49,10 +49,15 @@ const COUNTRY_NAMES: Record<string, string> = {
 const VISITED = new Set([
   "156", "158", "392", "410", "764", "462", "458",
   "724", "250", "784", "840", "124", "608", "360", "188",
+  "170", // Colombia
+  "826", // UK
+  "818", // Egypt
+  "276", // Germany
+  "040", // Austria
+  "036", // Australia
 ]);
 
 const WISHLIST = new Set([
-  "826", // UK
   "380", // Italy
   "704", // Vietnam
   "702", // Singapore
