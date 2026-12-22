@@ -25,6 +25,39 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: "tsmc-investment-report",
+    title: "TSMC Investment Report",
+    title_zh: "台积电投资研究报告",
+    description:
+      "An investment report on TSMC, the manufacturer behind the most advanced chips from Nvidia, Apple and AMD. It rates the stock a buy, backed by a financial model built from the company's filings and forecast through 2028.",
+    description_zh:
+      "一份台积电（TSMC）投资报告。台积电为英伟达、苹果和 AMD 制造最先进的芯片。报告给出「买入」评级，依据是一套根据公司财报搭建、预测到 2028 年的财务模型。",
+    detail: `TSMC (Taiwan Semiconductor Manufacturing Company) makes chips that other companies design: nearly every advanced processor from Nvidia, Apple, AMD and Broadcom comes out of its factories. This report asks whether the stock is worth buying, and its answer is yes: a BUY rating and a price target of NT$2,703 (New Taiwan dollars), 34% above the NT$2,010 the stock closed at on December 11, 2026.
+
+The argument in one line: TSMC is the toll collector of advanced computing. Whichever company wins the race in AI chips, its chips still have to be made by TSMC. Because TSMC only manufactures and never competes with its customers, they trust it with their most valuable designs. Its rivals Samsung and Intel cannot make the same promise, because both sell chips of their own.
+
+The numbers back this up. In 2025 TSMC earned a 52% return on the money invested in its business, about five times what its investors require, and even in the 2023 industry downturn that return was still 31%. Behind the report is an earnings model built in Excel from TSMC's public filings. It forecasts the company's results through 2028 and assumes growth slows after 2026 instead of continuing at today's pace.
+
+The price target values TSMC at 13 times its forecast 2028 operating profit before depreciation. A second method, a discounted cash flow (future cash converted into today's money), is used as a cross-check and also puts the stock above its market price. The report is just as specific about what could go wrong: TSMC's most advanced factories are concentrated in Taiwan, and its growth depends heavily on AI spending. If investors went back to valuing TSMC the way they did at its 2022 low, the same forecast would be worth about NT$1,560 per share, roughly 22% below the NT$2,010 closing price.
+
+This analysis is for informational purposes only and does not constitute investment advice. The full report is linked below.`,
+    detail_zh: `台积电（TSMC）是一家芯片代工厂：别的公司设计芯片，它负责制造，英伟达、苹果、AMD 和博通几乎所有的先进处理器都出自它的工厂。这份报告要回答的问题是：它的股票值不值得买？报告的结论是值得：评级为「买入」，目标价为 2,703 新台币，比 2026 年 12 月 11 日的收盘价 2,010 新台币高 34%。
+
+核心观点可以用一句话概括：台积电是先进计算的「收费站」。无论哪家公司在 AI 芯片的竞争中胜出，它的芯片都得交给台积电来造。台积电只做制造，从不与客户竞争，客户因此放心把最有价值的设计交给它。它的对手三星和英特尔给不了同样的承诺，因为它们自己也卖芯片。
+
+财务数据印证了这个判断。2025 年，台积电的投入资本回报率达到 52%，也就是投在业务里的每 100 元一年能赚到 52 元，大约是投资者所要求回报率的五倍；即使在 2023 年的行业低谷，这一回报率也还有 31%。报告背后是一套用 Excel 搭建的盈利预测模型，数据来自台积电的公开财报。模型把公司业绩预测到 2028 年，并假设 2026 年之后增长放缓，而不是照现在的速度一直涨下去。
+
+目标价的算法是：按 2028 年预测营业利润（未扣除折旧）的 13 倍给台积电估值。报告还用现金流折现法（把未来预计赚到的现金折算成今天的钱）做了印证，得出的价值同样高于当时的股价。报告对风险同样写得很具体：台积电最先进的工厂集中在台湾，增长又高度依赖 AI 支出。如果市场给台积电的估值跌回 2022 年低点时的水平，按同样的预测，每股只值约 1,560 新台币，比 2,010 新台币的收盘价低约 22%。
+
+本分析仅供参考，不构成投资建议。完整报告见下方链接。`,
+    tags: ["Equity Research", "Valuation", "Financial Modeling", "Excel"],
+    href: "",
+    reportHref: "/projects/tsmc-investment-report.pdf",
+    highlight: false,
+    period: "Sep 2026 – Dec 2026",
+    completedAt: "2026-12",
+  },
+  {
     slug: "llm-idea-space",
     title: "LLM Idea Space: Prompt Language vs. Stated Context",
     title_zh: "大语言模型的创意空间：提示语言 vs. 明示语境",

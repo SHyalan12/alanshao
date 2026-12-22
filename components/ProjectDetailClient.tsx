@@ -71,7 +71,12 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
             href={project.reportHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block px-6 py-2.5 text-gray-600 dark:text-gray-300 text-sm tracking-wide rounded border border-gray-200 dark:border-gray-600 hover:border-barca-blue hover:text-barca-blue transition-colors"
+            // The report is the main link when a project has no repository or page to point to
+            className={
+              project.href
+                ? "inline-block px-6 py-2.5 text-gray-600 dark:text-gray-300 text-sm tracking-wide rounded border border-gray-200 dark:border-gray-600 hover:border-barca-blue hover:text-barca-blue transition-colors"
+                : "inline-block px-6 py-2.5 bg-barca-blue text-white dark:text-gray-950 text-sm tracking-wide rounded hover:bg-barca-blue-hover transition-colors"
+            }
           >
             {t.readReport}
           </a>
