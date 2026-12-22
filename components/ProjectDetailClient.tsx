@@ -6,6 +6,22 @@ import type { Project } from "@/lib/projects";
 import { useLanguage } from "@/components/LanguageContext";
 import { content } from "@/lib/content";
 
+// Detail text is plain paragraphs separated by blank lines. Two optional markers:
+// a paragraph starting with "## " is a section heading, and **text** is bold.
+// A literal "**" therefore cannot appear in detail text.
+function renderInline(text: string) {
+  // split() with one capture group puts the matched **bold** pieces at odd indexes
+  return text.split(/(\*\*\S(?:[^*]*\S)?\*\*)/g).map((part, i) =>
+    i % 2 === 1 ? (
+      <strong key={i} className="font-semibold text-gray-700 dark:text-gray-200">
+        {part.slice(2, -2)}
+      </strong>
+    ) : (
+      part
+    )
+  );
+}
+
 export default function ProjectDetailClient({ project }: { project: Project }) {
   const { lang } = useLanguage();
   const t = content[lang].projects;
@@ -31,9 +47,15 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
 
       <div className="space-y-4 text-gray-500 dark:text-gray-400 leading-relaxed text-sm mb-10">
         {((lang === "zh" && project.detail_zh) ? project.detail_zh : project.detail)
-          .split("\n\n").map((para, i) => (
-            <p key={i}>{para}</p>
-          ))}
+          .split("\n\n").map((para, i) =>
+            para.startsWith("## ") ? (
+              <h2 key={i} className="font-serif text-lg font-semibold text-gray-900 dark:text-gray-100 pt-4">
+                {para.slice(3)}
+              </h2>
+            ) : (
+              <p key={i}>{renderInline(para)}</p>
+            )
+          )}
       </div>
 
       {project.images && project.images.length > 0 && (
@@ -78,7 +100,7 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
                 : "inline-block px-6 py-2.5 bg-barca-blue text-white dark:text-gray-950 text-sm tracking-wide rounded hover:bg-barca-blue-hover transition-colors"
             }
           >
-            {t.readReport}
+            {project.reportKind === "slides" ? t.viewSlides : t.readReport}
           </a>
         )}
         {project.demoHref && (

@@ -16,6 +16,7 @@ export interface Project {
   href: string;
   demoHref?: string;
   reportHref?: string; // a write-up hosted on this site, opened in the browser's PDF viewer
+  reportKind?: "report" | "slides"; // what reportHref points to; decides the button label (default "report")
   highlight: boolean;
   highlightOrder?: number; // lower = earlier in homepage highlights
   period: string;
@@ -53,6 +54,84 @@ This analysis is for informational purposes only and does not constitute investm
     tags: ["Equity Research", "Valuation", "Financial Modeling", "Excel"],
     href: "",
     reportHref: "/projects/tsmc-investment-report.pdf",
+    highlight: false,
+    period: "Dec 2026",
+    completedAt: "2026-12",
+  },
+  {
+    slug: "epidemic-engine",
+    title: "The Epidemic Engine",
+    title_zh: "The Epidemic Engine：疫情风险预警系统",
+    description:
+      "An end-to-end data pipeline on Kubernetes that turns a simulated feed of public-health events from five U.S. cities into hourly outbreak-risk decisions. It combines exactly-once event routing on Kafka, Spark analytics, a model that is retrained daily and promoted only when it passes checks, and pipeline monitoring.",
+    description_zh:
+      "一条运行在 Kubernetes 上的端到端数据流水线：把美国五座城市的模拟公共卫生数据流转化为每小时一次的疫情风险判断。它包括基于 Kafka 的恰好一次事件路由、Spark 分析、每天重新训练且通过检验才上线的模型，以及流水线监控。",
+    detail: `The Epidemic Engine reads a simulated feed of public-health events from five U.S. cities. The feed covers six event types, including clinic visits, symptom reports, hospital admissions and emergency incidents. Every hour, the system turns these events into an outbreak-risk decision for each city: LOW, WATCH or ALERT. It runs end to end inside a single Kubernetes namespace with 6 CPUs and 8 GiB of memory, shared with the Kafka broker.
+
+## How It Works
+
+Event stream → Validate & route → Analytics & features → Train & promote → Hourly decisions → Monitoring
+
+**Validate and route.** An hourly Tekton pipeline checks each event against a written data contract. Valid events go to one Kafka topic per event type. Malformed events go to a quarantine topic, along with every rule they broke, so no data is lost.
+
+**Analytics and features.** Spark jobs compute analytics into PostgreSQL and MongoDB and build hourly feature rows for the model. A job can be rerun safely: a rerun replaces its earlier results instead of duplicating them.
+
+**Train and promote.** A logistic regression is retrained every day. A new version replaces the active one only if its predictions in Spark and in the Python inference service agree, and it scores at least as well as the active model on held-out days.
+
+**Decide.** Every hour, an inference service chooses the status with the lowest expected cost, using a configurable cost table in which missing an ALERT costs far more than a false alarm. It stores each decision with the three features that contributed most to it. On three held-out days, this rule cut the total decision cost by 38% compared with picking the most likely status, and still caught every ALERT hour.
+
+**Monitor.** Scheduled checks raise an alert when a stage of the pipeline falls behind, or when the live model's macro-F1 score on recent labeled hours drops below a threshold.
+
+## Highlights
+
+**Exactly-once routing.** Routed events, quarantine records and Kafka offsets are committed in one transaction. We killed a run partway through to show that no event is lost or routed twice: the rerun committed 1,804 messages, none of them twice.
+
+**Data-driven design choices.** We found 88,270 event IDs shared by different events. Removing duplicates by ID alone would have deleted real events, so an event's identity is its ID plus its timestamp. Human reviewers also corrected 39% of the feed's automated ALERT labels, so training waits 24 hours, until a label can no longer be corrected, before using it.
+
+**Safe model updates.** A rejected model never replaces the active one. We deliberately deployed a broken model, and the monitoring check flagged it about 12 hours later, as soon as it had enough labeled hours to judge it.
+
+**Tested on every change.** GitHub Actions runs 209 automated tests on every pull request.
+
+**Scale.** The first pipeline run processed over one million events in about two minutes.
+
+## Tech Stack
+
+Python · Apache Kafka · Apache Spark (PySpark, MLlib) · Kubernetes · Tekton · PostgreSQL · MongoDB · GitHub Actions`,
+    detail_zh: `The Epidemic Engine 读取美国五座城市的模拟公共卫生数据流。数据流包含六类事件，包括门诊就诊、症状报告、入院和急救事件等。每小时，系统把这些事件转化为每座城市的疫情风险判断：LOW、WATCH 或 ALERT。整套系统端到端运行在同一个 Kubernetes 命名空间里，资源配额为 6 核 CPU 和 8 GiB 内存，并与 Kafka broker 共用。
+
+## 工作原理
+
+事件流 → 校验与路由 → 分析与特征 → 训练与上线 → 每小时判断 → 监控
+
+**校验与路由。** 一条每小时运行的 Tekton 流水线按照成文的数据契约校验每一条事件。合格的事件按类型写入各自的 Kafka 主题，每类一个；不合格的事件连同它违反的每一条规则一起写入隔离主题，所以不会丢数据。
+
+**分析与特征。** Spark 作业把分析结果写入 PostgreSQL 和 MongoDB，并为模型生成每小时一行的特征数据。作业可以放心重跑：重跑会覆盖之前的结果，不会产生重复数据。
+
+**训练与上线。** 逻辑回归模型每天重新训练一次。新版本必须同时满足两个条件才会替换线上模型：它在 Spark 和 Python 推理服务中的预测结果一致；它在留出的几天数据上的得分不低于线上模型。
+
+**判断。** 每小时，推理服务按一张可配置的代价表，选出期望代价最低的状态；在这张表里，漏报一次 ALERT 的代价远高于一次误报。每个判断都会连同贡献最大的三个特征一起保存。在留出的三天数据上，与「选可能性最大的状态」相比，这条规则把决策总代价降低了 38%，而且没有漏掉任何一个本该是 ALERT 的小时。
+
+**监控。** 流水线的某个环节出现滞后时，定时检查会发出告警；线上模型在最近一批已有标签的小时数据上 macro-F1 低于阈值时，也会告警。
+
+## 亮点
+
+**恰好一次路由。** 路由后的事件、隔离记录和 Kafka 偏移量在同一个事务里提交。我们把一次运行中途强行终止，以验证事件既不会丢失，也不会被重复路由：重跑提交了 1,804 条消息，没有一条重复。
+
+**由数据决定的设计。** 我们发现有 88,270 个事件 ID 被不同的事件共用。只按 ID 去重会删掉真实的事件，所以事件的唯一标识是「ID 加时间戳」。另外，数据流中自动生成的 ALERT 标签有 39% 后来被人工审核更正，所以训练要等满 24 小时、标签不能再被更正之后，才使用这些标签。
+
+**安全的模型更新。** 未通过检验的模型绝不会替换线上模型。我们故意部署了一个有问题的模型：大约 12 小时后，已有标签的小时数刚够用来评估，监控检查就发出了告警。
+
+**每次改动都经过测试。** 每次提交 pull request，GitHub Actions 都会运行 209 项自动化测试。
+
+**规模。** 流水线第一次运行就在大约两分钟内处理了一百多万条事件。
+
+## 技术栈
+
+Python · Apache Kafka · Apache Spark（PySpark、MLlib）· Kubernetes · Tekton · PostgreSQL · MongoDB · GitHub Actions`,
+    tags: ["Python", "Apache Kafka", "Apache Spark", "Kubernetes", "Machine Learning"],
+    href: "",
+    reportHref: "/projects/epidemic-engine-slides.pdf",
+    reportKind: "slides",
     highlight: false,
     period: "Sep 2026 – Dec 2026",
     completedAt: "2026-12",

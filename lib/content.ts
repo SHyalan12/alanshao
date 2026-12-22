@@ -44,6 +44,7 @@ export const content = {
       viewProject: "View project →",
       tryDemo: "Try the demo →",
       readReport: "Read the report →",
+      viewSlides: "View the slides →",
       sortedChronologically: "Listed chronologically",
     },
     life: {
@@ -238,6 +239,7 @@ export const content = {
       viewProject: "查看项目 →",
       tryDemo: "试用 Demo →",
       readReport: "阅读报告 →",
+      viewSlides: "查看幻灯片 →",
       sortedChronologically: "按时间倒序排列",
     },
     life: {
